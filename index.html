@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid Al-Istiqomah - Website Resmi</title>
+    <style>
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header dan navigasi */
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1549923746-c502d488b3ea?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #f57c00;
+        }
+        
+        /* Section umum */
+        section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2e7d32;
+            font-size: 2rem;
+        }
+        
+        /* Tentang kami */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Layanan */
+        .services {
+            background-color: #f9f9f9;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #2e7d32;
+        }
+        
+        /* Berita dan kegiatan */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigasi -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo-masjid.jpg" alt="Logo Masjid Al-Istiqomah">
+                    <h1>Masjid Al-Istiqomah</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#profil">Profil</a></li>
+                        <li><a href="#berita">Berita</a></li>
+                        <li><a href="#kegiatan">Kegiatan</a></li>
+                        <li><a href="#perpustakaan">Perpustakaan</a></li>
+                        <li><a href="#informasi">Informasi</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="container">
+            <h2>Selamat Datang di Website Resmi Masjid Al-Istiqomah</h2>
+            <p>Sebagai pusat kegiatan keislaman, kami berkomitmen untuk menyediakan layanan terbaik bagi jamaah dan masyarakat sekitar. Mari bersama-sama membangun peradaban Islam yang lebih baik.</p>
+            <a href="#profil" class="btn">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="profil" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Masjid Al-Istiqomah</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Masjid Al-Istiqomah adalah tempat ibadah umat Islam yang berlokasi di jantung kota. Didirikan pada tahun 1985, masjid ini telah menjadi pusat kegiatan keagamaan, pendidikan, dan sosial bagi masyarakat sekitar.</p>
+                    <p>Kami memiliki berbagai program unggulan seperti pengajian rutin, pendidikan anak, bantuan sosial, dan kegiatan kemasyarakatan lainnya. Dengan semangat untuk selalu istiqomah dalam kebaikan, kami berharap dapat terus memberikan manfaat bagi umat.</p>
+                    <p>Pengurus masjid terdiri dari para ulama, akademisi, dan profesional yang berkomitmen untuk mengembangkan masjid sebagai pusat peradaban Islam modern.</p>
+                </div>
+                <div class="about-image">
+                    <img src="masjid-exterior.jpg" alt="Eksterior Masjid Al-Istiqomah">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Layanan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🕌</div>
+                    <h3>Ibadah</h3>
+                    <p>Menyediakan fasilitas ibadah yang nyaman untuk shalat berjamaah, shalat Jumat, dan kegiatan ibadah lainnya.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Pendidikan</h3>
+                    <p>Program pengajian rutin, TPA/TPQ, kajian kitab, dan pelatihan keislaman untuk semua usia.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Sosial</h3>
+                    <p>Kegiatan bakti sosial, santunan anak yatim, bantuan untuk masyarakat kurang mampu, dan program sosial lainnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita -->
+    <section id="berita" class="news">
+        <div class="container">
+            <h2 class="section-title">Berita Terkini</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="kegiatan1.jpg" alt="Kegiatan Masjid">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">15 Oktober 2023</div>
+                        <h3>Pengajian Rutin Bulanan Masjid Al-Istiqomah</h3>
+                        <p>Masjid Al-Istiqomah akan mengadakan pengajian rutin bulanan dengan tema "Menjaga Istiqomah di Era Modern".</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="kegiatan2.jpg" alt="Kegiatan Masjid">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">10 Oktober 2023</div>
+                        <h3>Pembagian Sembako untuk Warga Kurang Mampu</h3>
+                        <p>Dalam rangka memperingati Maulid Nabi, masjid akan membagikan sembako kepada 100 keluarga kurang mampu.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="kegiatan3.jpg" alt="Kegiatan Masjid">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">5 Oktober 2023</div>
+                        <h3>Pendaftaran TPQ Masjid Al-Istiqomah Tahun Ajaran Baru</h3>
+                        <p>Dibuka pendaftaran siswa baru TPQ Masjid Al-Istiqomah untuk tahun ajaran 2023/2024.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <p>Jl. Merdeka No. 123, Jakarta Pusat</p>
+                    <p>Telepon: (021) 123-4567</p>
+                    <p>Email: info@masjidalistiqomah.id</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Jadwal Sholat</a></li>
+                        <li><a href="#">Kajian Online</a></li>
+                        <li><a href="#">Donasi Online</a></li>
+                        <li><a href="#">Perpustakaan Digital</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat dan Ketentuan</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#profil">Profil</a></li>
+                        <li><a href="#berita">Berita</a></li>
+                        <li><a href="#kegiatan">Kegiatan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Masjid Al-Istiqomah. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
